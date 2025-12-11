@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>CH studia — AI Marketing Intelligence</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            :root {
+                --black: #000000;
+                --white: #ffffff;
+                --gray-50: #fafafa;
+                --gray-100: #f5f5f5;
+                --gray-200: #e8e8e8;
+                --gray-300: #d1d1d1;
+                --gray-400: #a3a3a3;
+                --gray-600: #525252;
+                --gray-800: #1a1a1a;
+                --gray-900: #0a0a0a;
+                --transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+                background: var(--white);
+                color: var(--black);
+                overflow-x: hidden;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            /* HERO SECTION */
+            .hero {
+                position: relative;
+                height: 100vh;
+                width: 100vw;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #000000;
+            }
+
+            .hero-video {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                filter: brightness(0.8) contrast(1.05);
+            }
+            #works {
+                padding-bottom: 60px; /* en lugar de 140/180 */
+            }
+
+            .hero-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle at center, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.12) 100%);
+            }
+
+            .hero-content {
+                position: relative;
+                z-index: 2;
+                text-align: center;
+                padding: 0 24px;
+                animation: fadeInUp 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .hero-title {
+                font-size: clamp(56px, 14vw, 140px);
+                font-weight: 200;
+                letter-spacing: -0.06em;
+                line-height: 1;
+                color: var(--black);
+
+                display: inline-block; /* ajusta el fondo al tamaño del texto */
+                background: #ffffff; /* faja blanca */
+                padding: 0;
+                margin-bottom: 0; /* sin separación bajo el título */
+            }
+
+            .hero-subtitle {
+                position: absolute;
+                bottom: 100px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 11px;
+                font-weight: 400;
+                letter-spacing: 0.2em;
+                color: rgba(255, 255, 255, 0.7);
+                text-transform: uppercase;
+            }
+
+            .scroll-indicator {
+                position: absolute;
+                bottom: 40px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 1px;
+                height: 60px;
+                background: linear-gradient(
+                    to bottom,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgba(255, 255, 255, 0.4) 50%,
+                    rgba(255, 255, 255, 0) 100%
+                );
+                cursor: pointer;
+                animation: scrollPulse 2.5s infinite;
+            }
+
+            .nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 1000;
+                padding: 20px 24px; /* más fino */
+                backdrop-filter: blur(18px) saturate(180%);
+                background: rgba(255, 255, 255, 0.15); /* más transparente */
+                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+                transition: var(--transition);
+            }
+
+            .nav.scrolled {
+                background: rgba(255, 255, 255, 0.25);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+            }
+
+            .nav-content {
+                max-width: 1400px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .nav-logo img {
+                height: 36px; /* agranda el logo sin aumentar la barra */
+                width: auto;
+            }
+
+            .nav-time {
+                font-size: 13px;
+                font-weight: 400;
+                color: rgba(255, 255, 255, 0.8);
+                letter-spacing: 0.02em;
+                font-variant-numeric: tabular-nums;
+            }
+
+            /* SECTION BASE */
+            section {
+                padding: 140px 24px;
+                max-width: 1600px;
+                margin: 0 auto;
+            }
+
+            .section-label {
+                font-size: 11px;
+                font-weight: 400;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: var(--gray-400);
+                margin-bottom: 24px;
+            }
+
+            .section-title {
+                font-size: clamp(40px, 8vw, 80px);
+                font-weight: 200;
+                letter-spacing: -0.04em;
+                margin-bottom: 60px;
+                line-height: 1;
+                color: var(--black);
+            }
+
+            /* WORKS CAROUSEL */
+            .works-container {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .carousel-wrapper {
+                overflow-x: auto;
+                overflow-y: hidden;
+                scroll-snap-type: x mandatory;
+                scroll-behavior: smooth;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+                padding: 20px 0 40px 0;
+            }
+
+            .carousel-wrapper::-webkit-scrollbar {
+                display: none;
+            }
+
+            .works-carousel {
+                display: flex;
+                gap: 24px;
+                padding: 0 0 20px 0;
+            }
+
+            .work-card {
+                position: relative;
+                flex: 0 0 calc(25% - 18px);
+                min-width: 280px;
+                background: var(--white);
+                border: 0.5px solid var(--gray-200);
+                overflow: hidden;
+                cursor: pointer;
+                transition: var(--transition);
+                scroll-snap-align: start;
+            }
+
+            .work-card:hover {
+                transform: translateY(-8px);
+                border-color: var(--gray-300);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            }
+
+            .work-image {
+                width: 100%;
+                height: 360px; /* ajustá a gusto: 300, 340, etc. */
+                background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-50) 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 48px;
+                font-weight: 100;
+                letter-spacing: -0.03em;
+                color: var(--gray-300);
+                transition: var(--transition);
+                border-bottom: 0.5px solid var(--gray-200);
+            }
+
+            .work-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+            .work-info {
+                padding: 24px;
+                background: var(--white);
+            }
+
+            .work-card:hover .work-image {
+                color: var(--gray-400);
+                background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+            }
+
+            .work-category {
+                font-size: 10px;
+                font-weight: 500;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: var(--gray-400);
+                margin-bottom: 12px;
+            }
+
+            .work-title {
+                font-size: 20px;
+                font-weight: 500;
+                letter-spacing: -0.02em;
+                margin-bottom: 10px;
+                color: var(--black);
+            }
+
+            .work-description {
+                font-size: 14px;
+                line-height: 1.6;
+                color: var(--gray-600);
+                font-weight: 400;
+            }
+
+            /* CAROUSEL INDICATORS */
+            .carousel-indicators {
+                display: flex;
+                gap: 8px;
+                justify-content: center;
+                margin-top: 40px;
+            }
+
+            .indicator {
+                width: 40px;
+                height: 2px;
+                background: var(--gray-200);
+                cursor: pointer;
+                transition: var(--transition);
+            }
+
+            .indicator.active {
+                background: var(--black);
+            }
+
+            #works {
+                padding-bottom: 60px; /* en lugar de 140/180 */
+            }
+
+            .social-links {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 24px;
+                margin-top: 60px;
+            }
+
+            .social-link {
+                font-size: 32px;
+                font-weight: 300;
+                letter-spacing: -0.03em;
+                color: var(--black);
+                text-decoration: none;
+                transition: var(--transition);
+                display: inline-block;
+                padding: 12px 0;
+                border-bottom: 0.5px solid transparent;
+                position: relative;
+            }
+
+            .social-link::after {
+                content: '→';
+                position: absolute;
+                right: -40px;
+                opacity: 0;
+                transition: var(--transition);
+            }
+
+            .social-link:hover {
+                color: var(--gray-400);
+                border-bottom-color: var(--gray-200);
+                transform: translateX(-8px);
+            }
+
+            .social-link:hover::after {
+                opacity: 1;
+                right: -32px;
+            }
+            .nav-logo-img {
+                height: 30px; /* tamaño recomendado para navbar, ajustable */
+                width: auto;
+                display: block;
+            }
+            .hero-claim-marquee {
+                position: absolute;
+                bottom: 0px; /* qué tan pegado al borde inferior */
+                left: 0;
+                width: 100%;
+                overflow: hidden;
+                z-index: 5;
+                pointer-events: none;
+            }
+
+            .hero-claim-track {
+                display: inline-flex;
+                white-space: nowrap;
+                animation: heroMarquee 18s linear infinite;
+            }
+
+            .hero-claim-track span {
+                font-size: clamp(32px, 9vw, 120px);
+                font-weight: 800;
+                letter-spacing: -0.04em;
+                color: #ffffff;
+                line-height: 1;
+                padding-right: 4rem; /* espacio entre repeticiones */
+            }
+
+            /* Animación: el texto se mueve de izquierda a derecha en loop */
+            @keyframes heroMarquee {
+                0% {
+                    transform: translateX(-50%);
+                }
+                100% {
+                    transform: translateX(0);
+                }
+            }
+
+            /* FOOTER */
+            .footer {
+                padding: 80px 24px;
+                border-top: 0.5px solid var(--gray-200);
+                text-align: center;
+            }
+
+            .footer-text {
+                font-size: 12px;
+                font-weight: 400;
+                color: var(--gray-400);
+                letter-spacing: 0.05em;
+            }
+
+            /* ANIMATIONS */
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(40px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes scrollPulse {
+                0%,
+                100% {
+                    opacity: 0.3;
+                    transform: translateX(-50%) scaleY(1);
+                }
+                50% {
+                    opacity: 1;
+                    transform: translateX(-50%) scaleY(1.2);
+                }
+            }
+            @media (max-width: 767px) {
+                .hero-claim-marquee {
+                    bottom: 12px; /* un poco de margen abajo */
+                }
+
+                .hero-claim-track span {
+                    font-size: 22px; /* texto bastante más chico en mobile */
+                    padding-right: 2rem; /* menos separación entre repeticiones */
+                }
+            }
+
+            /* RESPONSIVE */
+            @media (min-width: 768px) {
+                .nav {
+                    padding: 40px 48px;
+                }
+
+                section {
+                    padding: 180px 48px;
+                }
+
+                .contact-section {
+                    padding: 240px 48px;
+                }
+
+                .hero-subtitle {
+                    bottom: 120px;
+                    left: 48px;
+                    transform: none;
+                }
+
+                .work-card {
+                    flex: 0 0 calc(25% - 18px);
+                    min-width: 320px;
+                }
+                .work-info {
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+
+                    padding: 24px 24px 28px;
+
+                    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+                    backdrop-filter: blur(10px);
+
+                    color: #ffffff;
+                }
+
+                .work-category {
+                    color: rgba(255, 255, 255, 0.7);
+                }
+
+                .work-title {
+                    color: #ffffff;
+                }
+
+                .work-description {
+                    color: rgba(255, 255, 255, 0.8);
+                }
+
+                .social-links {
+                    flex-direction: row;
+                    gap: 48px;
+                }
+            }
+
+            @media (min-width: 1024px) {
+                .work-card {
+                    flex: 0 0 calc(25% - 18px);
+                    min-width: 340px;
+                }
+            }
+
+            /* SCROLL BEHAVIOR */
+            html {
+                scroll-behavior: smooth;
+            }
+
+            .fade-in {
+                opacity: 0;
+                transform: translateY(60px);
+                transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .fade-in.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        </style>
+    </head>
+    <body>
+        <!-- NAVIGATION -->
+        <nav class="nav">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="./assets/video/logo-ch.png" class="nav-logo-img" alt="CH studia logo" />
+                </div>
+
+                <div class="nav-time" id="liveTime"></div>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <!-- Versión mobile -->
+                <source src="./assets/video/header-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+
+                <!-- Versión desktop / tablet -->
+                <source src="./assets/video/header.mp4" type="video/mp4" media="(min-width: 768px)" />
+            </video>
+
+            <div class="hero-overlay"></div>
+            <!-- <div class="hero-content">
+                <h1 class="hero-title">CH studia</h1>
+            </div> -->
+            <div class="hero-claim-marquee">
+                <div class="hero-claim-track">
+                    <span>ELEVATED BY DESIGN ·</span>
+                    <span>RISE ABOVE THE NOISE ·</span>
+                    <span>TAILORED CREATIVE INTELLIGENCE FOR UNIQUE BRANDS ·</span>
+                    <span>TAILORED CREATIVE INTELLIGENCE FOR UNIQUE BRANDS ·</span>
+                </div>
+            </div>
+
+            <div class="scroll-indicator" onclick="document.querySelector('#works').scrollIntoView()"></div>
+        </section>
+
+        <!-- WORKS SECTION -->
+        <section id="works">
+            <div class="section-label fade-in">Selected Works</div>
+            <h2 class="section-title fade-in">Qué hacemos</h2>
+            <div class="works-container fade-in">
+                <div class="carousel-wrapper" id="carousel">
+                    <div class="works-carousel">
+                        <div class="work-card">
+                            <div class="work-image">
+                                <video
+                                    src="./assets/video/estrategia.mp4"
+                                    autoplay
+                                    muted
+                                    loop
+                                    playsinline
+                                    style="width: 100%; height: 100%; object-fit: cover"
+                                ></video>
+                            </div>
+
+                            <div class="work-info">
+                                <div class="work-category">Predictive Branding</div>
+                                <h3 class="work-title">Estrategia Digital</h3>
+                                <p class="work-description">
+                                    Diseñamos caminos propios. Criterio, análisis y precisión humana aplicada a la
+                                    automatización
+                                </p>
+                            </div>
+                        </div>
+                        <div class="work-card">
+                            <div class="work-image">
+                                <video
+                                    src="./assets/video/creativa.mp4"
+                                    autoplay
+                                    muted
+                                    loop
+                                    playsinline
+                                    style="width: 100%; height: 100%; object-fit: cover"
+                                ></video>
+                            </div>
+
+                            <div class="work-info">
+                                <div class="work-category">Human–AI Aesthetics</div>
+                                <h3 class="work-title">Dirección Creativa</h3>
+                                <p class="work-description">
+                                    Imaginamos ideas que representan. Concepto, estética y criterio puestos al servicio
+                                    de tu marca
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="work-card">
+                            <div class="work-image">
+                                <video
+                                    src="./assets/video/audiovisual.mp4"
+                                    autoplay
+                                    muted
+                                    loop
+                                    playsinline
+                                    style="width: 100%; height: 100%; object-fit: cover"
+                                ></video>
+                            </div>
+
+                            <div class="work-info">
+                                <div class="work-category">Neural Cinematics</div>
+                                <h3 class="work-title">Producción Audiovisual</h3>
+                                <p class="work-description">
+                                    Producimos contenido ciudado plano a plano. Ritmo, detalle y sensibilidad en cada
+                                    pieza
+                                </p>
+                            </div>
+                        </div>
+                        <div class="work-card">
+                            <div class="work-image">
+                                <img src="./assets/images/eventos.png" alt="Eventos" />
+                            </div>
+
+                            <div class="work-info">
+                                <div class="work-category">Inmersive Cultural Experience</div>
+                                <h3 class="work-title">Eventos</h3>
+                                <p class="work-description">
+                                    Diseñamos encuentros que dejan huella. Curaduría, atmósfera y experiencia de marca
+                                    en primera persona
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-indicators">
+                    <div class="indicator active" data-page="0"></div>
+                    <div class="indicator" data-page="1"></div>
+                    <div class="indicator" data-page="2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section" id="contact">
+            <div class="section-label fade-in">Connect</div>
+            <h2 class="section-title fade-in">Conectámos?</h2>
+            <div class="social-links fade-in">
+                <a href="https://www.instagram.com/chstudia/" target="_blank" class="social-link">Instagram</a>
+                <a href="mailto:ch.studia25@gmail..com" target="_blank" class="social-link">Mail</a>
+                <a
+                    href="https://wa.me/34666453190?text=Hola%20Ch%20studia,%20quiero%20contactarme%20con%20ustedes"
+                    target="_blank"
+                    class="social-link"
+                    >WhatsApp</a
+                >
+
+                <a href="https://www.linkedin.com/company/ch-studia/" target="_blank" class="social-link">LinkedIn</a>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p class="footer-text">© 2026 CH studia — AI Marketing Intelligence</p>
+        </footer>
+
+        <script>
+            // Live Time in Nav
+            function updateTime() {
+                const now = new Date()
+                const hours = String(now.getHours()).padStart(2, '0')
+                const minutes = String(now.getMinutes()).padStart(2, '0')
+                document.getElementById('liveTime').textContent = `${hours}:${minutes}`
+            }
+            updateTime()
+            setInterval(updateTime, 1000)
+
+            // Intersection Observer
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -80px 0px',
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible')
+                        }, index * 100)
+                    }
+                })
+            }, observerOptions)
+
+            document.querySelectorAll('.fade-in').forEach((el) => {
+                observer.observe(el)
+            })
+
+            // Nav scroll effect
+            const nav = document.querySelector('.nav')
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset
+
+                if (currentScroll > 100) {
+                    nav.style.padding = '20px 24px'
+                    nav.style.background = 'rgba(255,255,255,0.85)'
+                } else {
+                    nav.style.padding = '32px 24px'
+                    nav.style.background = 'rgba(255,255,255,0.7)'
+                }
+            })
+
+            // Carousel Navigation
+            const carousel = document.getElementById('carousel')
+            const indicators = document.querySelectorAll('.indicator')
+
+            function updateIndicators() {
+                const scrollLeft = carousel.scrollLeft
+                const scrollWidth = carousel.scrollWidth - carousel.clientWidth
+                const progress = scrollLeft / scrollWidth
+
+                indicators.forEach((indicator, index) => {
+                    const pageStart = index / 3
+                    const pageEnd = (index + 1) / 3
+
+                    if (progress >= pageStart && progress < pageEnd) {
+                        indicator.classList.add('active')
+                    } else {
+                        indicator.classList.remove('active')
+                    }
+                })
+            }
+
+            carousel.addEventListener('scroll', updateIndicators)
+
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    const scrollWidth = carousel.scrollWidth - carousel.clientWidth
+                    const targetScroll = (scrollWidth / 3) * index
+                    carousel.scrollTo({
+                        left: targetScroll,
+                        behavior: 'smooth',
+                    })
+                })
+            })
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 60) {
+                    nav.classList.add('scrolled')
+                } else {
+                    nav.classList.remove('scrolled')
+                }
+            })
+
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault()
+                    const target = document.querySelector(this.getAttribute('href'))
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    }
+                })
+            })
+        </script>
+    </body>
+</html>
